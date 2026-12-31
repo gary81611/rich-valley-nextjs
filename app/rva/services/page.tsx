@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.richvalleyadventures.com/services',
   },
+  openGraph: { url: 'https://www.richvalleyadventures.com/services' },
 }
 
 function staticAdventureFallback(reason: string): PublicAdventureCard[] {

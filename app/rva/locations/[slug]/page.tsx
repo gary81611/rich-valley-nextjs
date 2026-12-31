@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${loc.name} Adventures | Rich Valley Adventures — Guided Outdoor Experiences`,
     description: (loc.description || '').slice(0, 160),
     alternates: { canonical: `https://www.richvalleyadventures.com/locations/${slug}` },
+    openGraph: { url: `https://www.richvalleyadventures.com/locations/${slug}` },
   }
 }
 
