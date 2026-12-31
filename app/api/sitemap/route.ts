@@ -149,6 +149,7 @@ const RVA_ROUTE_LASTMOD: Record<string, string> = {
   '/service-areas/snowmass-village': '2026-10-19T14:47:26-06:00',
   '/service-areas/basalt': '2026-10-19T14:47:26-06:00',
   '/service-areas/carbondale': '2026-10-19T14:47:26-06:00',
+  '/service-areas/glenwood-springs': '2026-10-19T14:47:26-06:00',
 }
 
 /** Used when a CMS row has no updated_at, and for AAL static URLs. A real past date, not "now". */
@@ -266,6 +267,7 @@ export async function GET(request: Request) {
         { url: `${RVA_ORIGIN}/service-areas/snowmass-village`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
         { url: `${RVA_ORIGIN}/service-areas/basalt`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
         { url: `${RVA_ORIGIN}/service-areas/carbondale`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
+        { url: `${RVA_ORIGIN}/service-areas/glenwood-springs`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
         { url: `${RVA_ORIGIN}/contact`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
         { url: `${RVA_ORIGIN}/gallery`, lastModified, changeFrequency: 'monthly', priority: 0.75 },
         { url: `${RVA_ORIGIN}/about`, lastModified, changeFrequency: 'monthly', priority: 0.8 },

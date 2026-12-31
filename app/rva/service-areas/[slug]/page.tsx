@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description:
         'Book guided fly fishing, hiking, and elevated camping in Aspen, CO. Paddleboarding is a rental from $100, not a guided trip.',
       alternates: { canonical: `${BASE}/service-areas/aspen` },
+      openGraph: { url: `${BASE}/service-areas/aspen` },
       robots: { index: true, follow: true },
     }
   }
@@ -65,6 +66,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           ? RVA_CARBONDALE.description
           : desc || `Guided outdoor adventures in ${area.name}, Colorado — Rich Valley Adventures.`,
       alternates: { canonical: `${BASE}/service-areas/${slug}` },
+      openGraph: { url: `${BASE}/service-areas/${slug}` },
       robots: { index: true, follow: true },
     }
   }
@@ -78,6 +80,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           : `${loc.name} Adventures | Rich Valley Adventures — Guided Outdoor Experiences`,
       description: slug === 'carbondale' ? RVA_CARBONDALE.description : (loc.description || '').slice(0, 160),
       alternates: { canonical: `${BASE}/service-areas/${slug}` },
+      openGraph: { url: `${BASE}/service-areas/${slug}` },
       robots: { index: true, follow: true },
     }
   }

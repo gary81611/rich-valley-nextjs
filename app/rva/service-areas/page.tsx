@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.richvalleyadventures.com/service-areas',
   },
+  openGraph: { url: 'https://www.richvalleyadventures.com/service-areas' },
 }
 
 export default async function ServiceAreasPage() {
