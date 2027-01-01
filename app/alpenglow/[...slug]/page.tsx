@@ -318,6 +318,7 @@ export default async function CmsPage({ params }: Props) {
                   { href: '/airport-transfers/aspen-to-eagle-ege', label: 'ASE to EGE: Aspen to Eagle Airport — Suburban $720' },
                   { href: '/airport-transfers/denver-den-to-aspen', label: 'Denver Airport (DEN) to Aspen private car — $1,375' },
                   { href: '/airport-transfers/aspen-to-denver-den', label: 'Aspen to Denver Airport (DEN) — $1,375' },
+                  { href: '/airport-transfers/grand-junction-gjt-to-aspen', label: 'Grand Junction Airport (GJT) to Aspen, Suburban $950' },
                   { href: '/aspen-airport-closure-2027', label: 'Aspen Airport closure in 2027' },
                   { href: '/service-areas/snowmass-village', label: 'Snowmass Village pickups & Aspen transfers' },
                   { href: '/service-areas/eagle-vail', label: 'Aspen ↔ Vail / Beaver Creek private car service' },

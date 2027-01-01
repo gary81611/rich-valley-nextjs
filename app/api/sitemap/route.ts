@@ -166,14 +166,15 @@ const AAL_ROUTE_LASTMOD: Record<string, string> = {
   '/blog': '2026-10-20T20:00:00-06:00',
   '/airport-transfers': '2026-10-20T20:00:00-06:00',
   '/ski-resort-transfers': '2026-10-20T20:00:00-06:00',
-  '/airport-transfers/eagle-ege-to-aspen': '2026-10-29T21:00:00-06:00',
-  '/airport-transfers/denver-den-to-aspen': '2026-10-29T21:00:00-06:00',
+  '/airport-transfers/eagle-ege-to-aspen': '2027-01-01T12:00:00-07:00',
+  '/airport-transfers/denver-den-to-aspen': '2027-01-01T12:00:00-07:00',
+  '/airport-transfers/grand-junction-gjt-to-aspen': '2027-01-01T12:00:00-07:00',
   '/airport-transfers/aspen-to-eagle-ege': '2026-10-29T21:00:00-06:00',
   '/airport-transfers/aspen-to-denver-den': '2026-10-29T21:00:00-06:00',
   '/events/x-games-aspen-transportation': '2026-10-20T20:00:00-06:00',
   '/events/new-years-eve-aspen': '2026-10-20T20:00:00-06:00',
   '/seasonal/holiday-private-car-aspen': '2026-10-20T20:00:00-06:00',
-  '/aspen-airport-closure-2027': '2026-10-20T20:00:00-06:00',
+  '/aspen-airport-closure-2027': '2027-01-01T12:00:00-07:00',
 }
 
 /** Top-level CMS slugs that 308. They must not appear in the AAL sitemap. */
@@ -233,8 +234,9 @@ export async function GET(request: Request) {
         { url: `${AAL_ORIGIN}/destinations`, lastModified, changeFrequency: 'monthly', priority: 0.72 },
         { url: `${AAL_ORIGIN}/about`, lastModified, changeFrequency: 'monthly', priority: 0.82 },
         { url: `${AAL_ORIGIN}/airport-transfers`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
-        { url: `${AAL_ORIGIN}/airport-transfers/eagle-ege-to-aspen`, lastModified, changeFrequency: 'monthly', priority: 0.88 },
-        { url: `${AAL_ORIGIN}/airport-transfers/denver-den-to-aspen`, lastModified, changeFrequency: 'monthly', priority: 0.88 },
+        { url: `${AAL_ORIGIN}/airport-transfers/eagle-ege-to-aspen`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
+        { url: `${AAL_ORIGIN}/airport-transfers/denver-den-to-aspen`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
+        { url: `${AAL_ORIGIN}/airport-transfers/grand-junction-gjt-to-aspen`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
         { url: `${AAL_ORIGIN}/airport-transfers/aspen-to-eagle-ege`, lastModified, changeFrequency: 'monthly', priority: 0.88 },
         { url: `${AAL_ORIGIN}/airport-transfers/aspen-to-denver-den`, lastModified, changeFrequency: 'monthly', priority: 0.88 },
         { url: `${AAL_ORIGIN}/corporate`, lastModified, changeFrequency: 'weekly', priority: 0.86 },
@@ -459,6 +461,13 @@ function rvaSitemapExtras(isAAL: boolean): SitemapEntry[] {
   }))
 }
 
+const AAL_CLOSURE_SITEMAP_PRIORITY: Record<string, number> = {
+  '/aspen-airport-closure-2027': 0.9,
+  '/airport-transfers/eagle-ege-to-aspen': 0.9,
+  '/airport-transfers/denver-den-to-aspen': 0.9,
+  '/airport-transfers/grand-junction-gjt-to-aspen': 0.9,
+}
+
 function aalSitemapExtras(): SitemapEntry[] {
   return Object.entries(AAL_ROUTE_LASTMOD)
     .filter(([path]) => path.split('/').length > 2 || path === '/ski-resort-transfers' || path === '/aspen-airport-closure-2027')
@@ -466,7 +475,7 @@ function aalSitemapExtras(): SitemapEntry[] {
       url: `${AAL_ORIGIN}${path}`,
       lastModified: dated(iso),
       changeFrequency: 'weekly',
-      priority: 0.86,
+      priority: AAL_CLOSURE_SITEMAP_PRIORITY[path] ?? 0.86,
     }))
 }
 

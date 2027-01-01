@@ -104,6 +104,7 @@ https://aspenalpenglowlimousine.com/contact
 https://aspenalpenglowlimousine.com/airport-transfers
 https://aspenalpenglowlimousine.com/airport-transfers/eagle-ege-to-aspen
 https://aspenalpenglowlimousine.com/airport-transfers/denver-den-to-aspen
+https://aspenalpenglowlimousine.com/airport-transfers/grand-junction-gjt-to-aspen
 https://aspenalpenglowlimousine.com/airport-transfers/aspen-to-eagle-ege
 https://aspenalpenglowlimousine.com/airport-transfers/aspen-to-denver-den
 https://aspenalpenglowlimousine.com/aspen-airport-closure-2027
