@@ -99,9 +99,11 @@ describe('AAL page-2 copy', () => {
     const outbound = read('../app/alpenglow/airport-transfers/aspen-to-eagle-ege/page.tsx')
     const inbound = read('../app/alpenglow/airport-transfers/eagle-ege-to-aspen/page.tsx')
     assert.match(outbound, /AAL_ASE_TO_EGE_FAQ/)
-    assert.match(inbound, /AAL_ASE_TO_EGE_FAQ/)
     assert.match(outbound, /canonical: `https:\/\/aspenalpenglowlimousine\.com\$\{path\}`/)
-    assert.match(inbound, /title = 'Eagle Airport \(EGE\) to Aspen Private Car'/)
+    assert.match(inbound, /canonical: `https:\/\/aspenalpenglowlimousine\.com\$\{path\}`/)
+    assert.match(inbound, /title = 'Eagle Airport \(EGE\) to Aspen Private Car Service \| \$720'/)
+    assert.match(inbound, /\$720/)
+    assert.match(inbound, /\$1,200/)
   })
 
   it('publishes only the Suburban rate for Centennial and does not invent a Transit price', () => {
