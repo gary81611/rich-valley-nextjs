@@ -157,7 +157,12 @@ const SITEMAP_FALLBACK_LASTMOD = '2026-10-19T14:47:26-06:00'
 
 /** Round 12 source edit date for AAL routes whose copy or template changed in this commit. */
 const AAL_ROUTE_LASTMOD: Record<string, string> = {
-  '/': '2026-10-20T20:00:00-06:00',
+  '/': '2027-01-02T00:00:00-07:00',
+  '/corporate': '2027-01-02T00:00:00-07:00',
+  '/weddings': '2027-01-02T00:00:00-07:00',
+  '/service-areas/aspen': '2027-01-02T00:00:00-07:00',
+  '/service-areas/basalt': '2027-01-02T00:00:00-07:00',
+  '/service-areas/snowmass-village': '2027-01-02T00:00:00-07:00',
   '/pricing': '2026-10-20T20:00:00-06:00',
   '/about': '2026-10-20T20:00:00-06:00',
   '/faq': '2026-10-20T20:00:00-06:00',
@@ -194,6 +199,24 @@ const AAL_SERVICE_SITEMAP_PATHS = [
 
 function dated(iso: string): Date {
   return new Date(iso)
+}
+
+const AAL_CORE_SITEMAP: Record<string, { changeFrequency: string; priority: number }> = {
+  '/': { changeFrequency: 'weekly', priority: 1.0 },
+  '/corporate': { changeFrequency: 'weekly', priority: 0.9 },
+  '/weddings': { changeFrequency: 'weekly', priority: 0.9 },
+  '/service-areas/aspen': { changeFrequency: 'weekly', priority: 0.9 },
+  '/service-areas/basalt': { changeFrequency: 'monthly', priority: 0.8 },
+  '/service-areas/snowmass-village': { changeFrequency: 'weekly', priority: 0.8 },
+}
+
+function applyAalCoreSitemap(entries: SitemapEntry[]): SitemapEntry[] {
+  return entries.map((entry) => {
+    let path = entry.url.startsWith(AAL_ORIGIN) ? entry.url.slice(AAL_ORIGIN.length) : '/'
+    if (path === '') path = '/'
+    const core = AAL_CORE_SITEMAP[path]
+    return core ? { ...entry, changeFrequency: core.changeFrequency, priority: core.priority } : entry
+  })
 }
 
 function applyFixedLastmod(entries: SitemapEntry[], origin: string, table: Record<string, string>): SitemapEntry[] {
@@ -239,8 +262,8 @@ export async function GET(request: Request) {
         { url: `${AAL_ORIGIN}/airport-transfers/grand-junction-gjt-to-aspen`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
         { url: `${AAL_ORIGIN}/airport-transfers/aspen-to-eagle-ege`, lastModified, changeFrequency: 'monthly', priority: 0.88 },
         { url: `${AAL_ORIGIN}/airport-transfers/aspen-to-denver-den`, lastModified, changeFrequency: 'monthly', priority: 0.88 },
-        { url: `${AAL_ORIGIN}/corporate`, lastModified, changeFrequency: 'weekly', priority: 0.86 },
-        { url: `${AAL_ORIGIN}/weddings`, lastModified, changeFrequency: 'weekly', priority: 0.86 },
+        { url: `${AAL_ORIGIN}/corporate`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
+        { url: `${AAL_ORIGIN}/weddings`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
         { url: `${AAL_ORIGIN}/wine-tours`, lastModified, changeFrequency: 'monthly', priority: 0.72 },
         { url: `${AAL_ORIGIN}/night-out`, lastModified, changeFrequency: 'monthly', priority: 0.72 },
         { url: `${AAL_ORIGIN}/service-areas`, lastModified, changeFrequency: 'monthly', priority: 0.65 },
@@ -390,12 +413,20 @@ export async function GET(request: Request) {
           if (!name && !slug) return []
           const href = hrefForServiceArea({ name, slug })
           if (!href.startsWith('/service-areas/')) return []
+          const core =
+            href === '/service-areas/aspen'
+              ? { changeFrequency: 'weekly', priority: 0.9 }
+              : href === '/service-areas/snowmass-village'
+                ? { changeFrequency: 'weekly', priority: 0.8 }
+                : href === '/service-areas/basalt'
+                  ? { changeFrequency: 'monthly', priority: 0.8 }
+                  : { changeFrequency: 'monthly', priority: 0.78 }
           return [
             {
               url: `${AAL_ORIGIN}${href}`,
               lastModified: row.updated_at ? new Date(row.updated_at) : lastModified,
-              changeFrequency: 'monthly',
-              priority: 0.78,
+              changeFrequency: core.changeFrequency,
+              priority: core.priority,
             },
           ]
         })
@@ -411,19 +442,21 @@ export async function GET(request: Request) {
       : []
 
     const merged = isAAL
-      ? applyFixedLastmod(
-          dedupeByUrl(
-            canonicalizeAalSitemapEntries([
-              ...pageEntries,
-              ...blogEntries,
-              ...aalAreaEntries,
-              ...staticWithDates,
-              ...aalServiceEntries,
-              ...aalSitemapExtras(),
-            ]),
+      ? applyAalCoreSitemap(
+          applyFixedLastmod(
+            dedupeByUrl(
+              canonicalizeAalSitemapEntries([
+                ...pageEntries,
+                ...blogEntries,
+                ...aalAreaEntries,
+                ...staticWithDates,
+                ...aalServiceEntries,
+                ...aalSitemapExtras(),
+              ]),
+            ),
+            AAL_ORIGIN,
+            AAL_ROUTE_LASTMOD,
           ),
-          AAL_ORIGIN,
-          AAL_ROUTE_LASTMOD,
         )
       : dedupeByUrl([
           ...staticWithDates,
@@ -481,10 +514,12 @@ function aalSitemapExtras(): SitemapEntry[] {
 
 function fallbackSitemap(entries: SitemapEntry[], isAAL: boolean): SitemapEntry[] {
   if (!isAAL) return withRvaSitemapExtras(entries, false)
-  return applyFixedLastmod(
-    dedupeByUrl(canonicalizeAalSitemapEntries([...entries, ...aalSitemapExtras()])),
-    AAL_ORIGIN,
-    AAL_ROUTE_LASTMOD,
+  return applyAalCoreSitemap(
+    applyFixedLastmod(
+      dedupeByUrl(canonicalizeAalSitemapEntries([...entries, ...aalSitemapExtras()])),
+      AAL_ORIGIN,
+      AAL_ROUTE_LASTMOD,
+    ),
   )
 }
 

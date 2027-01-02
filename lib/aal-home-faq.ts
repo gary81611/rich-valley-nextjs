@@ -1,8 +1,8 @@
-/** Home FAQ is the first four items of the ordered list. /faq keeps the full set. */
+/** Home FAQ is the spec list of seven questions. /faq keeps the full CMS set. */
 
 export type HomeFaq = { q: string; a: string }
 
-export const HOME_FAQ_LIMIT = 4
+export const HOME_FAQ_LIMIT = 7
 
 export function selectHomeFaqs(faqs: HomeFaq[]): HomeFaq[] {
   return faqs.slice(0, HOME_FAQ_LIMIT)

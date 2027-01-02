@@ -24,6 +24,12 @@ export const metadata: Metadata = {
 
 const sections = [
   {
+    id: 'aspen-car-service',
+    title: 'Aspen Car Service',
+    href: '/service-areas/aspen',
+    body: `Private car service in Aspen with published all-inclusive rates for in-town rides, dinners, ski shuttles, ASE pickups, and hourly charter. No shared rides are offered.`,
+  },
+  {
     id: 'airport-transfers',
     title: 'Airport Transfers',
     href: '/airport-transfers',

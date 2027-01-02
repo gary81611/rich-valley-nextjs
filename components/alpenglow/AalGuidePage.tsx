@@ -31,6 +31,10 @@ type Props = {
   bookCta?: { href: string; label: string }
   closingCallCta?: string
   extraJsonLd?: Record<string, unknown>[]
+  ledeInHero?: boolean
+  faqHeading?: string
+  closingBody?: string
+  crumbs?: { href: string; label: string }[]
 }
 
 export default function AalGuidePage({
@@ -50,6 +54,10 @@ export default function AalGuidePage({
   bookCta,
   closingCallCta,
   extraJsonLd,
+  ledeInHero,
+  faqHeading,
+  closingBody,
+  crumbs,
 }: Props) {
   const pageUrl = `https://aspenalpenglowlimousine.com${path}`
   const visibleTitle = h1 || aalDisplayTitle(title)
@@ -91,11 +99,24 @@ export default function AalGuidePage({
             <Link href="/" className="hover:text-alp-gold transition-colors">
               Home
             </Link>
-            <span className="mx-2">/</span>
-            <span className="text-alp-gold">{visibleTitle}</span>
+            {(crumbs && crumbs.length > 0 ? crumbs : [{ href: path, label: visibleTitle }]).map((crumb, index, list) => (
+              <span key={crumb.href} className="contents">
+                <span className="mx-2">/</span>
+                {index === list.length - 1 ? (
+                  <span className="text-alp-gold">{crumb.label}</span>
+                ) : (
+                  <Link href={crumb.href} className="hover:text-alp-gold transition-colors">
+                    {crumb.label}
+                  </Link>
+                )}
+              </span>
+            ))}
           </nav>
           <p className="text-alp-gold text-sm tracking-widest uppercase mb-4 font-semibold">{eyebrow}</p>
           <h1 className="font-playfair font-bold mb-6 max-w-4xl">{visibleTitle}</h1>
+          {ledeInHero ? (
+            <p className="text-lg text-alp-pearl/80 max-w-3xl leading-relaxed mb-6 break-words">{lede}</p>
+          ) : null}
           <div className="flex flex-col sm:flex-row gap-3">
             {callCta ? (
               <a
@@ -134,7 +155,9 @@ export default function AalGuidePage({
 
       <section className="py-16 sm:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-lg text-alp-slate leading-relaxed mb-10 break-words">{lede}</p>
+          {ledeInHero ? null : (
+            <p className="text-lg text-alp-slate leading-relaxed mb-10 break-words">{lede}</p>
+          )}
           {imageSrc && imageAlt && (
             <div className="mb-12 rounded-2xl bg-alp-navy-deep flex items-center justify-center">
               <Image src={imageSrc} alt={imageAlt} width={800} height={450} className="max-w-full h-auto object-contain" />
@@ -201,7 +224,7 @@ export default function AalGuidePage({
             </p>
           )}
 
-          <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-alp-navy mb-6">Questions</h2>
+          <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-alp-navy mb-6">{faqHeading || 'Questions'}</h2>
           {faqs.map((faq) => (
             <details key={faq.question} className="group mb-4 border border-alp-pearl-dark rounded-lg bg-white">
               <summary className="flex items-center justify-between p-5 cursor-pointer text-alp-navy font-medium">
@@ -232,7 +255,7 @@ export default function AalGuidePage({
           <h2 className="font-playfair text-3xl font-bold mb-4">
             Book a <span className="text-alp-gold">private car</span>
           </h2>
-          <p className="text-alp-pearl/80 mb-8">Call 970-315-6111. No shared rides are offered.</p>
+          <p className="text-alp-pearl/80 mb-8">{closingBody || 'Call 970-315-6111. No shared rides are offered.'}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/reservations" className="inline-block bg-alp-gold text-alp-navy font-bold px-8 py-3 rounded-full hover:bg-alp-gold-light transition-colors">
               Book Now

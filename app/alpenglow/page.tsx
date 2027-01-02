@@ -26,7 +26,7 @@ const ALP_URL = 'https://aspenalpenglowlimousine.com'
 const speakableSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Aspen Car Service & Limousine',
+  name: 'Aspen Limo Service and Private Luxury Limousine, Since 2012',
   url: ALP_URL,
   speakable: {
     '@type': 'SpeakableSpecification',
@@ -35,23 +35,23 @@ const speakableSchema = {
 }
 
 export const metadata: Metadata = {
-  title: 'Aspen Car Service & Limousine',
+  title: 'Aspen Limo Service & Luxury Limousine | 24/7 Since 2012',
   description:
-    'Aspen car service and limousine: private SUV and Transit transfers to ASE, Eagle (EGE) and Denver (DEN). 24/7 since 2012. CO PUC permit LL-04725.',
+    'Private Aspen limousine service since 2012. All-inclusive Suburban & 13-seat Transit van rates for ASE, EGE, DEN & local rides. 24/7. Call 970-315-6111.',
   alternates: {
     canonical: ALP_URL,
   },
   openGraph: {
-    title: 'Aspen Car Service & Limousine',
+    title: 'Aspen Limo Service & Luxury Limousine | 24/7 Since 2012',
     description:
-      'Private car and limousine service in Aspen and Snowmass. Available 24/7 since 2012.',
+      'Private Aspen limousine service since 2012. All-inclusive Suburban and 13-seat Transit van rates for ASE, EGE, DEN and local rides.',
     url: ALP_URL,
     type: 'website',
     images: [AAL_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aspen Car Service & Limousine',
+    title: 'Aspen Limo Service & Luxury Limousine | 24/7 Since 2012',
     images: [AAL_OG_IMAGE.url],
   },
 }

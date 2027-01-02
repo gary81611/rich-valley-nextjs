@@ -185,7 +185,7 @@
         "url": "https://aspenalpenglowlimousine.com/airport-transfers",
         "itemOffered": {
           "@type": "Service",
-          "name": "ASE Airport to Aspen or Snowmass — Chevrolet Suburban",
+          "name": "ASE Airport to Aspen or Snowmass, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -202,7 +202,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "ASE Airport pickup, Aspen to ASE Airport — Chevrolet Suburban",
+          "name": "ASE Airport pickup, Aspen to ASE Airport, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -219,7 +219,7 @@
         "url": "https://aspenalpenglowlimousine.com/airport-transfers/eagle-ege-to-aspen",
         "itemOffered": {
           "@type": "Service",
-          "name": "EGE (Eagle) to Aspen or Aspen to EGE — Chevrolet Suburban",
+          "name": "EGE (Eagle) to Aspen or Aspen to EGE, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -236,7 +236,7 @@
         "url": "https://aspenalpenglowlimousine.com/airport-transfers/eagle-ege-to-aspen",
         "itemOffered": {
           "@type": "Service",
-          "name": "EGE (Eagle) to Aspen or Aspen to EGE — Ford Transit",
+          "name": "EGE (Eagle) to Aspen or Aspen to EGE, Ford Transit",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -253,7 +253,7 @@
         "url": "https://aspenalpenglowlimousine.com/airport-transfers/denver-den-to-aspen",
         "itemOffered": {
           "@type": "Service",
-          "name": "DEN (Denver) to Aspen or Aspen to DEN — Chevrolet Suburban",
+          "name": "DEN (Denver) to Aspen or Aspen to DEN, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -270,7 +270,7 @@
         "url": "https://aspenalpenglowlimousine.com/airport-transfers/denver-den-to-aspen",
         "itemOffered": {
           "@type": "Service",
-          "name": "DEN (Denver) to Aspen or Aspen to DEN — Ford Transit",
+          "name": "DEN (Denver) to Aspen or Aspen to DEN, Ford Transit",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -287,7 +287,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "GJT (Grand Junction) to Aspen or Aspen to GJT — Chevrolet Suburban",
+          "name": "GJT (Grand Junction) to Aspen or Aspen to GJT, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -304,7 +304,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "KRIL (Rifle) to Aspen or Aspen to KRIL — Chevrolet Suburban",
+          "name": "KRIL (Rifle) to Aspen or Aspen to KRIL, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -321,7 +321,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "KRIL (Rifle) to Aspen or Aspen to KRIL — Ford Transit",
+          "name": "KRIL (Rifle) to Aspen or Aspen to KRIL, Ford Transit",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -338,7 +338,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "KAPA (Centennial Denver) to Aspen or Aspen to KAPA — Chevrolet Suburban",
+          "name": "KAPA (Centennial Denver) to Aspen or Aspen to KAPA, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -355,7 +355,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "Aspen to Snowmass Village — Chevrolet Suburban",
+          "name": "Aspen to Snowmass Village, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -372,7 +372,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "Aspen to Woody Creek — Chevrolet Suburban",
+          "name": "Aspen to Woody Creek, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -389,7 +389,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "Aspen to Basalt — Chevrolet Suburban",
+          "name": "Aspen to Basalt, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -406,7 +406,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "Aspen to Carbondale — Chevrolet Suburban",
+          "name": "Aspen to Carbondale, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -423,7 +423,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "Aspen to Glenwood Springs — Chevrolet Suburban",
+          "name": "Aspen to Glenwood Springs, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -440,7 +440,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "Aspen to Vail — Chevrolet Suburban",
+          "name": "Aspen to Vail, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -457,7 +457,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "Aspen to Telluride — Chevrolet Suburban",
+          "name": "Aspen to Telluride, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -474,7 +474,7 @@
         "url": "https://aspenalpenglowlimousine.com/pricing",
         "itemOffered": {
           "@type": "Service",
-          "name": "In-town Aspen — Chevrolet Suburban",
+          "name": "In-town Aspen, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -491,7 +491,7 @@
         "url": "https://aspenalpenglowlimousine.com/services/hourly-charter",
         "itemOffered": {
           "@type": "Service",
-          "name": "Hourly charter — Chevrolet Suburban",
+          "name": "Hourly charter, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -508,7 +508,7 @@
         "url": "https://aspenalpenglowlimousine.com/services/hourly-charter",
         "itemOffered": {
           "@type": "Service",
-          "name": "Hourly charter — Ford Transit",
+          "name": "Hourly charter, Ford Transit",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -525,7 +525,7 @@
         "url": "https://aspenalpenglowlimousine.com/ski-resort-transfers",
         "itemOffered": {
           "@type": "Service",
-          "name": "Ski mountain shuttle — Chevrolet Suburban",
+          "name": "Ski mountain shuttle, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"
@@ -542,7 +542,7 @@
         "url": "https://aspenalpenglowlimousine.com/night-out",
         "itemOffered": {
           "@type": "Service",
-          "name": "Dinner / event service — Chevrolet Suburban",
+          "name": "Dinner / event service, Chevrolet Suburban",
           "serviceType": "Private car service",
           "provider": {
             "@id": "https://aspenalpenglowlimousine.com/#organization"

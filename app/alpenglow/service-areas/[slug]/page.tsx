@@ -157,20 +157,6 @@ export default async function ServiceAreaDetailPage({ params }: { params: Promis
     inLanguage: 'en-US',
   }
 
-  const localBusinessJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Aspen Alpenglow Limousine',
-    url: AAL_BASE,
-    telephone: '+19703156111',
-    priceRange: '$$$$',
-    areaServed: {
-      '@type': 'AdministrativeArea',
-      name: `${area.name}, Colorado`,
-      containedInPlace: { '@type': 'State', name: 'Colorado' },
-    },
-  }
-
   const faqJsonLd =
     faqs.length > 0
       ? {
@@ -184,7 +170,7 @@ export default async function ServiceAreaDetailPage({ params }: { params: Promis
         }
       : null
 
-  const jsonLdBlocks = [breadcrumbJsonLd, webPageJsonLd, localBusinessJsonLd, faqJsonLd].filter(Boolean)
+  const jsonLdBlocks = [breadcrumbJsonLd, webPageJsonLd, faqJsonLd].filter(Boolean)
 
   return (
     <div className="min-h-screen bg-alp-pearl font-inter">

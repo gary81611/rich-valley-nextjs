@@ -14,10 +14,10 @@ export type Page2Meta = {
 }
 
 export const AAL_CORPORATE: Page2Meta = {
-  title: 'Aspen Executive Transportation | Corporate Car Service',
-  h1: 'Aspen Corporate & Executive Transportation',
+  title: 'Aspen Corporate & Executive Transportation | Monthly Billing',
+  h1: 'Aspen Corporate and Executive Transportation',
   description:
-    'Executive car service in Aspen for airports, meetings, and retreats. Private Suburbans and a 13-passenger Transit van, since 2012. Call 970-315-6111.',
+    'Private Aspen executive and corporate transportation since 2012. Starlink Suburbans, 13-seat Transit van, FBO pickups & monthly billing. Call 970-315-6111.',
 }
 
 export const AAL_ASPEN_TO_EGE: Page2Meta = {
@@ -209,7 +209,25 @@ export function applyRvaPage2Blog<T extends BlogCopy>(post: T): T {
 
 type AalBlogCopy = BlogCopy
 
-/** Parking FAQ and wine-tour booking line. Does not retitle those posts. */
+const AAL_WEDDING_BLOG_SLUGS = new Set([
+  'planning-a-wedding-in-aspen-transportation-logistics',
+  'aspen-wedding-transportation-luxury-limousine-service',
+  'wedding-transportation-aspen-guide',
+])
+
+export const AAL_WEDDING_BLOG_LEAD =
+  'Book [Aspen wedding transportation](/weddings) for bridal parties, family, and guests.'
+
+export const AAL_SNOWMASS_BLOG_LEAD =
+  'See [van transportation between Aspen and Snowmass](/service-areas/snowmass-village) for private Transit and Suburban service.'
+
+export const AAL_ASPEN_CAR_BLOG_LEAD =
+  'Book [Aspen car service](/service-areas/aspen) for private car service in Aspen, including dinners, ski shuttles, and hourly charter.'
+
+export const AAL_CORPORATE_BLOG_LEAD =
+  'Plan [Aspen corporate and executive transportation](/corporate) for retreats, FBO arrivals, and monthly billing.'
+
+/** Parking FAQ, wine-tour booking line, and core-page cannibalization links. Does not retitle those posts. */
 export function applyAalPage2Blog<T extends AalBlogCopy>(post: T): T {
   if (post.slug === 'aspen-airport-transportation-guide') {
     const faqs = post.faqs ?? []
@@ -223,6 +241,30 @@ export function applyAalPage2Blog<T extends AalBlogCopy>(post: T): T {
     return {
       ...post,
       content: prependOnce(post.content, AAL_WINE_TOUR_LEAD, '/wine-tours'),
+    }
+  }
+  if (AAL_WEDDING_BLOG_SLUGS.has(post.slug)) {
+    return {
+      ...post,
+      content: prependOnce(post.content, AAL_WEDDING_BLOG_LEAD, '/weddings'),
+    }
+  }
+  if (post.slug === 'winter-mountain-driving-with-aspen-chauffeurs') {
+    return {
+      ...post,
+      content: prependOnce(post.content, AAL_SNOWMASS_BLOG_LEAD, '/service-areas/snowmass-village'),
+    }
+  }
+  if (post.slug === 'why-local-limo-beats-uber-in-aspen-valley-aal') {
+    return {
+      ...post,
+      content: prependOnce(post.content, AAL_ASPEN_CAR_BLOG_LEAD, '/service-areas/aspen'),
+    }
+  }
+  if (post.slug === 'corporate-retreat-transportation-aspen') {
+    return {
+      ...post,
+      content: prependOnce(post.content, AAL_CORPORATE_BLOG_LEAD, '/corporate'),
     }
   }
   return post
