@@ -554,6 +554,25 @@
   color: var(--ink);
 }
 
+.aal-home table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.aal-home th,
+.aal-home td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  vertical-align: top;
+}
+
+.aal-home th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+}
+
 .aal-closure {
   background: var(--stone);
   scroll-margin-bottom: 5rem;

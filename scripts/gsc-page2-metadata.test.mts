@@ -66,7 +66,7 @@ describe('AAL page-2 copy', () => {
     assert.match(schema, /"foundingDate": "2012"/)
     assert.equal(
       AAL_CORPORATE.description,
-      'Executive car service in Aspen for airports, meetings, and retreats. Private Suburbans and a 13-passenger Transit van, since 2012. Call 970-315-6111.',
+      'Private Aspen executive and corporate transportation since 2012. Starlink Suburbans, 13-seat Transit van, FBO pickups & monthly billing. Call 970-315-6111.',
     )
     assert.doesNotMatch(`${AAL_CORPORATE.title} ${AAL_CORPORATE.h1}`, /since 2012/i)
     const otherAal = JSON.stringify([

@@ -131,7 +131,11 @@ export default async function DestinationsPage() {
               </a>{' '}
               and regional notes for{' '}
               <a href="/service-areas/eagle-vail" className="text-alp-gold font-semibold hover:underline">
-                Aspen–Vail moves
+                Aspen to Vail moves
+              </a>
+              . Midvalley guests can also book{' '}
+              <a href="/service-areas/basalt" className="text-alp-gold font-semibold hover:underline">
+                private rides in Basalt, Colorado
               </a>
               .
             </p>

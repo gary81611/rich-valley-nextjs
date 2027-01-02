@@ -1,21 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import InquiryForm from '@/components/shared/InquiryForm'
 import { alpenglowData } from '@/lib/site-data'
-import { createClient } from '@/lib/supabase'
-import {
-  AAL_EAGLE_BOTH_WAYS,
-  AAL_ONE_WAY_RATES,
-  AAL_PUC_LINE,
-  AAL_PUC_PERMIT,
-  correctAalFaqItem,
-  correctAalPublicText,
-} from '@/lib/aal-public-copy'
+import { AAL_PUC_LINE, AAL_PUC_PERMIT } from '@/lib/aal-public-copy'
 import { AAL_VEHICLES } from '@/lib/aal-vehicles'
-import { homeFaqPageJsonLd, selectHomeFaqs } from '@/lib/aal-home-faq'
+import { homeFaqPageJsonLd } from '@/lib/aal-home-faq'
+import { AAL_HOME } from '@/lib/aal-core-pages'
 import type { HomeAirportId, HomeFares } from '@/lib/aal-published-rates'
 import './aal-home.css'
 
@@ -36,30 +29,12 @@ const VEHICLES = [
 
 const NAV = [
   { href: '/airport-transfers', label: 'Airport Transfers' },
+  { href: '/service-areas/aspen', label: 'Car Service' },
+  { href: '/corporate', label: 'Corporate' },
+  { href: '/weddings', label: 'Weddings' },
   { href: '/fleet', label: 'Fleet' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/weddings', label: 'Weddings & Events' },
   { href: '/service-areas', label: 'Service Areas' },
-  { href: '/about', label: 'About' },
-]
-
-const AIRPORT_HOME_FAQS: { q: string; a: string }[] = [
-  {
-    q: 'How much is a car service from Denver to Aspen?',
-    a: 'A private Suburban from Denver Airport (DEN) to Aspen is $1,375 one way. The 13-passenger Ford Transit is $1,600. Holiday pricing may change seasonally.',
-  },
-  {
-    q: 'How much is Eagle Airport to Aspen?',
-    a: AAL_EAGLE_BOTH_WAYS,
-  },
-  {
-    q: 'Do you offer shared rides?',
-    a: 'No shared rides are offered.',
-  },
-  {
-    q: 'What is your PUC permit?',
-    a: AAL_PUC_LINE,
-  },
 ]
 
 const REVIEWS = [
@@ -77,20 +52,20 @@ const REVIEWS = [
 
 const INCLUDED = [
   {
-    title: '30 minutes at the airport',
-    body: 'Thirty minutes of wait time are included on airport arrivals, and fifteen minutes on other pickups.',
+    title: 'Wait Time Included',
+    body: '30 minutes included on airport arrivals; 15 minutes included on non-airport pickups.',
   },
   {
-    title: 'Flight diversions handled',
-    body: 'Diverted to Denver or Grand Junction? Give us 2 hours\u2019 notice, with no Aspen cancellation penalty.',
+    title: 'Flight Diversions Handled',
+    body: "Diverted from ASE to Denver or Grand Junction? Give us 2 hours' notice and we handle the transfer with no Aspen cancellation penalty.",
   },
   {
-    title: 'The price you see',
-    body: 'All-inclusive pricing, with no hidden service charges and no gratuity added.',
+    title: 'Cancellations and Holds',
+    body: 'General cancellations require 24 hours\' notice. All reservations are held with a credit card.',
   },
   {
-    title: 'Private FBO service',
-    body: 'Eagle, Rifle, Grand Junction, Buena Vista, Montrose and Gunnison.',
+    title: 'Pets Welcome',
+    body: 'Pets are welcome with a cleaning fee.',
   },
   {
     title: 'Hourly charters',
@@ -131,53 +106,14 @@ const EVENTS = [
 
 const HERO_ALT = 'Aspen trees and the Maroon Bells reflected in a lake in the Roaring Fork Valley'
 
-function correctAalCopy(question: string, answer: string): string {
-  const blob = `${question} ${answer}`.toLowerCase()
-  if (/1,475|1475/.test(answer) && blob.includes('denver')) return AAL_ONE_WAY_RATES
-  if (blob.includes('net-30') || blob.includes('net 30')) return 'Corporate charge accounts are billed monthly.'
-  if (blob.includes('cancellation') && (/50%|7-day|7 day|full refund/.test(answer))) {
-    return "Flight diversions to Denver or Grand Junction are handled with 2 hours' notice and no Aspen cancellation penalty. General cancellations need 24 hours' notice."
-  }
-  return correctAalPublicText(answer)
-}
-
 export default function AlpenglowHomeClient({ fares }: { fares: HomeFares }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [airport, setAirport] = useState<HomeAirportId>('ege')
   const [vehicle, setVehicle] = useState<'suv' | 'transit'>('suv')
-  const [faqs, setFaqs] = useState(AIRPORT_HOME_FAQS)
   const fare = fares.airports[airport][vehicle]
   const suburban = AAL_VEHICLES.find((item) => item.id === 'suburban')
   const transit = AAL_VEHICLES.find((item) => item.id === 'transit')
-
-  useEffect(() => {
-    async function fetchFaqs() {
-      try {
-        const supabase = createClient()
-        const { data } = await supabase
-          .from('faqs')
-          .select('*')
-          .eq('is_active', true)
-          .eq('site_key', 'alpenglow')
-          .order('display_order')
-        if (!data) return
-        const mapped = data
-          .filter((item: { question: string; answer: string }) => item.question && item.answer)
-          .flatMap((item: { question: string; answer: string }) => {
-            const fixed = correctAalFaqItem(item.question, correctAalCopy(item.question, item.answer))
-            return fixed ? [fixed] : []
-          })
-        const have = new Set(mapped.map((item) => item.q.toLowerCase()))
-        const extras = AIRPORT_HOME_FAQS.filter((item) => !have.has(item.q.toLowerCase()))
-        setFaqs(selectHomeFaqs([...extras, ...mapped]))
-      } catch {
-        setFaqs(selectHomeFaqs(AIRPORT_HOME_FAQS))
-      }
-    }
-    fetchFaqs()
-  }, [])
-
-  const visibleFaqs = selectHomeFaqs(faqs)
+  const visibleFaqs = AAL_HOME.faqs
   const faqSchema = homeFaqPageJsonLd(visibleFaqs)
 
   return (
@@ -255,10 +191,10 @@ export default function AlpenglowHomeClient({ fares }: { fares: HomeFares }) {
           <div>
             <p className="eyebrow">Aspen · Snowmass · Roaring Fork Valley</p>
             <h1 className="alp-speak-hero">
-              Private car service for Aspen, <em>since 2012.</em>
+              {AAL_HOME.h1}
             </h1>
             <p className="lede alp-speak-intro">
-              Private Chevrolet Suburban and Ford Transit transfers from Aspen (ASE), Eagle (EGE) and Denver (DEN). Published rates, all-inclusive. No shared rides.
+              {AAL_HOME.lede}
             </p>
             <p className="aal-callrow">
               Arriving tonight? Call <a href={PHONE_HREF}>{PHONE}</a>. We answer 24/7.
@@ -393,7 +329,7 @@ export default function AlpenglowHomeClient({ fares }: { fares: HomeFares }) {
           <p className="tag">
             ASE closes
             <br />
-            April 4 – Nov 19, 2027
+            April 4 to Nov 19, 2027
           </p>
           <p>
             Aspen/Pitkin County Airport (ASE) closes Sunday, April 4, 2027 at 11:00 p.m. through Friday, November 19, 2027 at 7:00 p.m. for runway reconstruction.
@@ -401,6 +337,51 @@ export default function AlpenglowHomeClient({ fares }: { fares: HomeFares }) {
           <Link href="/aspen-airport-closure-2027" className="aal-btn aal-btn-line" style={{ color: 'var(--navy)' }}>
             Alternate airports &amp; rates
           </Link>
+          <p className="aal-note">
+            <Link href="/airport-transfers/eagle-ege-to-aspen">Eagle (EGE) to Aspen ($720 Suburban / $1,200 Transit)</Link>
+            {' · '}
+            <Link href="/airport-transfers/denver-den-to-aspen">Denver (DEN) to Aspen ($1,375 Suburban / $1,600 Transit)</Link>
+            {' · '}
+            <Link href="/airport-transfers/grand-junction-gjt-to-aspen">Grand Junction (GJT) to Aspen ($950 Suburban)</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="aal-band" id="published-rates" aria-label="Published all-inclusive Aspen limo rates">
+        <div className="aal-wrap">
+          <div className="aal-head">
+            <div>
+              <p className="eyebrow g">Published rates</p>
+              <h2>Published All-Inclusive Aspen Limo Rates</h2>
+            </div>
+            <p>
+              Every published rate is per vehicle, one way, and all-inclusive with no hidden service charges and no gratuity added. Holiday pricing may change seasonally. For routes without a published Ford Transit fare or custom multi-stop trips, call 970-315-6111 for a quote.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-sm text-left">
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Approx. Distance and Time</th>
+                  <th>Chevrolet Suburban (Up to 7)</th>
+                  <th>Ford Transit Van (Up to 13)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {AAL_HOME.rateRows.map((row) => (
+                  <tr key={row[0]}>
+                    {row.map((cell) => (
+                      <td key={cell}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="aal-note">
+            <Link href="/pricing">View full rate sheet on /pricing</Link>
+          </p>
         </div>
       </section>
 
@@ -409,9 +390,9 @@ export default function AlpenglowHomeClient({ fares }: { fares: HomeFares }) {
           <div className="aal-head">
             <div>
               <p className="eyebrow g">The fleet</p>
-              <h2>Two Suburbans and a Ford Transit, ready for the mountains.</h2>
+              <h2>Our Private Mountain Fleet</h2>
             </div>
-            <p>Every vehicle carries Starlink, ski racks and roof cargo space. Child seats are free.</p>
+            <p>We operate a focused, locally maintained fleet built for Rocky Mountain passes, winter snow, and ski gear. Every reservation is 100 percent private. <Link href="/fleet">Explore vehicles on /fleet</Link>.</p>
           </div>
           <div className="aal-vgrid">
             {suburban ? (
@@ -452,12 +433,54 @@ export default function AlpenglowHomeClient({ fares }: { fares: HomeFares }) {
         </div>
       </section>
 
+      <section className="aal-band" aria-label="Full-service luxury limousine transportation">
+        <div className="aal-wrap">
+          <div className="aal-head">
+            <div>
+              <p className="eyebrow g">Valley service</p>
+              <h2>Full-Service Luxury Limousine Transportation Across the Valley</h2>
+            </div>
+          </div>
+          <div className="aal-inc">
+            <div>
+              <b>Aspen Private Car Service</b>
+              <p>
+                In-town rides ($100 Suburban), dinner service ($150), ski mountain shuttles ($150), and hourly charters on{' '}
+                <Link href="/service-areas/aspen">/service-areas/aspen</Link>.
+              </p>
+            </div>
+            <div>
+              <b>Corporate and Executive Transportation</b>
+              <p>
+                Starlink-equipped vehicles, FBO pickups, and monthly corporate charge accounts on{' '}
+                <Link href="/corporate">/corporate</Link>.
+              </p>
+            </div>
+            <div>
+              <b>Wedding Transportation</b>
+              <p>
+                Dedicated bridal party SUVs, 13-passenger guest van, and planner run-of-show coordination on{' '}
+                <Link href="/weddings">/weddings</Link>.
+              </p>
+            </div>
+            <div>
+              <b>Roaring Fork Valley Service Areas</b>
+              <p>
+                Dedicated local coverage for <Link href="/service-areas/snowmass-village">Snowmass Village</Link>,{' '}
+                <Link href="/service-areas/basalt">Basalt</Link>, <Link href="/service-areas/carbondale">Carbondale</Link>, and{' '}
+                <Link href="/service-areas/glenwood-springs">Glenwood Springs</Link>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="aal-band" aria-label="Included on every ride">
         <div className="aal-wrap">
           <div className="aal-head">
             <div>
               <p className="eyebrow g">Included on every ride</p>
-              <h2>What you can count on.</h2>
+              <h2>Transparent Policies Built for Mountain Travel</h2>
             </div>
           </div>
           <div className="aal-inc">
@@ -526,7 +549,7 @@ export default function AlpenglowHomeClient({ fares }: { fares: HomeFares }) {
           <div className="aal-head">
             <div>
               <p className="eyebrow g">Common Questions</p>
-              <h2>Frequently Asked Questions</h2>
+              <h2>Frequently Asked Questions About Aspen Limo Service</h2>
             </div>
             <p>Everything you need to know before booking your luxury transfer.</p>
           </div>
@@ -573,8 +596,8 @@ export default function AlpenglowHomeClient({ fares }: { fares: HomeFares }) {
         <div className="aal-cta-shade" />
         <div className="aal-wrap">
           <p className="eyebrow">Reserve your journey</p>
-          <h2>Your car, waiting when you land.</h2>
-          <p>Book a standard transfer online, or request a quote for groups, hourly and custom trips.</p>
+          <h2>Need an Aspen limo or airport transfer?</h2>
+          <p>Call 970-315-6111 any time, day or night, or reserve online at /reservations.</p>
           <div className="aal-cta-btns">
             <Link href="/reservations" className="aal-btn aal-btn-glow">
               Book online
@@ -608,6 +631,7 @@ export default function AlpenglowHomeClient({ fares }: { fares: HomeFares }) {
                 <li><Link href="/airport-transfers">Airport Transfers</Link></li>
                 <li><Link href="/airport-transfers/eagle-ege-to-aspen">Eagle (EGE)</Link></li>
                 <li><Link href="/airport-transfers/denver-den-to-aspen">Denver (DEN)</Link></li>
+                <li><Link href="/airport-transfers/grand-junction-gjt-to-aspen">Grand Junction (GJT)</Link></li>
                 <li><Link href="/weddings">Weddings</Link></li>
                 <li><Link href="/corporate">Corporate</Link></li>
                 <li><Link href="/ski-resort-transfers">Ski Resort Transfers</Link></li>

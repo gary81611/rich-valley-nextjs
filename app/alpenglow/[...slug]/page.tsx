@@ -332,6 +332,7 @@ export default async function CmsPage({ params }: Props) {
                     { href: '/seasonal/holiday-private-car-aspen', label: 'Holiday private car service' },
                     { href: '/events/new-years-eve-aspen', label: "New Year's Eve private car service" },
                     { href: '/airport-transfers', label: 'Airport transfers' },
+                    { href: '/service-areas/snowmass-village', label: 'Snowmass Village van and car service' },
                     { href: '/pricing', label: 'Published private car rates' },
                     { href: '/blog/aspen-ski-season-private-transfers-vs-rental-cars', label: 'Ski season: rental car or private transfer' },
                   ]

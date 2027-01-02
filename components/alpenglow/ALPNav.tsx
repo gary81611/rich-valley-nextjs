@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { alpenglowData } from '@/lib/site-data'
 import { aalPhoneLabel, aalPhoneTel } from '@/lib/aal-public-copy'
@@ -9,15 +9,15 @@ import { normalizeAalServiceNavHref } from '@/lib/alpenglow-nav'
 
 interface NavItem { label: string; href: string }
 
-/** Links must hit `app/services/[slug]` (`/services/...` on the public host), not the CMS catch-all under `/{slug}`. */
-const FALLBACK_SERVICE_PAGES: NavItem[] = [
+const PRIMARY_NAV: NavItem[] = [
   { label: 'Airport Transfers', href: '/airport-transfers' },
   { label: 'Hourly Charter', href: '/services/hourly-charter' },
-  { label: 'Corporate Transportation', href: '/corporate' },
-  { label: 'Wedding Transportation', href: '/weddings' },
-  { label: 'Ski Resort Transfers', href: '/ski-resort-transfers' },
-  { label: 'Wine Tours', href: '/wine-tours' },
-  { label: 'Night Out', href: '/night-out' },
+  { label: 'Car Service', href: '/service-areas/aspen' },
+  { label: 'Corporate', href: '/corporate' },
+  { label: 'Weddings', href: '/weddings' },
+  { label: 'Fleet', href: '/fleet' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Service Areas', href: '/service-areas' },
 ]
 
 const FALLBACK_AREA_PAGES: NavItem[] = [
@@ -34,13 +34,7 @@ const FALLBACK_AREA_PAGES: NavItem[] = [
 
 export default function ALPNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [servicesOpen, setServicesOpen] = useState(false)
-  const [areasOpen, setAreasOpen] = useState(false)
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const [mobileAreasOpen, setMobileAreasOpen] = useState(false)
-  const closeServicesTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const closeAreasTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const [serviceNavItems, setServiceNavItems] = useState<NavItem[]>(FALLBACK_SERVICE_PAGES)
   const [areaNavItems, setAreaNavItems] = useState<NavItem[]>(FALLBACK_AREA_PAGES)
   const [phone, setPhone] = useState(alpenglowData.phone)
   const [phoneHref, setPhoneHref] = useState(alpenglowData.phoneHref)
@@ -49,25 +43,10 @@ export default function ALPNav() {
     async function fetchNavData() {
       try {
         const supabase = createClient()
-        const [navRes, settingsRes, areasRes] = await Promise.all([
-          supabase.from('navigation').select('*').eq('site_id', 'alpenglow').eq('is_visible', true).order('position'),
+        const [settingsRes, areasRes] = await Promise.all([
           supabase.from('site_settings').select('phone').eq('site_key', 'alpenglow').single(),
           supabase.from('service_areas').select('name, slug').eq('site_key', 'alpenglow').eq('is_active', true).order('name'),
         ])
-        if (navRes.data && navRes.data.length > 0) {
-          const servicesParent = navRes.data.find((item: { parent_id: string | null; label: string }) => !item.parent_id && item.label === 'Services')
-          if (servicesParent) {
-            const children = navRes.data.filter((item: { parent_id: string | null }) => item.parent_id === servicesParent.id)
-            if (children.length > 0) {
-              setServiceNavItems(
-                children.map((item: { label: string; href: string }) => ({
-                  label: item.label,
-                  href: normalizeAalServiceNavHref(item.href),
-                })),
-              )
-            }
-          }
-        }
         if (areasRes.data && areasRes.data.length > 0) {
           setAreaNavItems(
             areasRes.data.map((area: { name: string; slug: string | null }) => ({
@@ -98,65 +77,12 @@ export default function ALPNav() {
         <a href={phoneHref} aria-label={`Call Aspen Alpenglow Limousine at ${phone}`} className="hidden md:inline-flex flex-shrink-0 bg-alp-gold hover:bg-alp-gold-light text-alp-navy px-4 py-2 rounded-full text-sm font-semibold transition-all hover:shadow-lg">
           {phone}
         </a>
-        <div className="hidden xl:flex items-center gap-6 ml-6 min-w-0">
-          {/* Services dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => { if (closeServicesTimer.current) clearTimeout(closeServicesTimer.current); setServicesOpen(true) }}
-            onMouseLeave={() => { closeServicesTimer.current = setTimeout(() => setServicesOpen(false), 300) }}
-          >
-            <button
-              type="button"
-              className={`flex min-h-11 items-center gap-1 ${linkClass}`}
-              aria-expanded={servicesOpen}
-              onClick={(event) => {
-                if (event.detail === 0) setServicesOpen((open) => !open)
-                else setServicesOpen(true)
-              }}
-            >
-              Services
-              <svg className={`w-3.5 h-3.5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-            </button>
-            {servicesOpen && (
-              <div className="absolute top-full left-0 mt-1 w-56 rounded-xl shadow-2xl border border-white/10 py-2 z-50" style={{ backgroundColor: '#1b2338', backdropFilter: 'none' }}>
-                {serviceNavItems.map((item) => (
-                  <a key={item.href} href={item.href} className="flex min-h-11 items-center px-4 py-2 text-white/85 hover:text-alp-gold-light hover:bg-white/5 text-sm transition-colors">
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-          <a href="/fleet" className={linkClass}>Fleet</a>
-          {/* Service Areas dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => { if (closeAreasTimer.current) clearTimeout(closeAreasTimer.current); setAreasOpen(true) }}
-            onMouseLeave={() => { closeAreasTimer.current = setTimeout(() => setAreasOpen(false), 300) }}
-          >
-            <button
-              type="button"
-              className={`flex min-h-11 items-center gap-1 ${linkClass}`}
-              aria-expanded={areasOpen}
-              onClick={(event) => {
-                if (event.detail === 0) setAreasOpen((open) => !open)
-                else setAreasOpen(true)
-              }}
-            >
-              Service Areas
-              <svg className={`w-3.5 h-3.5 transition-transform ${areasOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-            </button>
-            {areasOpen && (
-              <div className="absolute top-full left-0 mt-1 w-48 rounded-xl shadow-2xl border border-white/10 py-2 z-50" style={{ backgroundColor: '#1b2338', backdropFilter: 'none' }}>
-                {areaNavItems.map((item) => (
-                  <a key={item.href} href={item.href} className="flex min-h-11 items-center px-4 py-2 text-white/85 hover:text-alp-gold-light hover:bg-white/5 text-sm transition-colors">
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-          <a href="/pricing" className={linkClass}>Pricing</a>
+        <div className="hidden xl:flex items-center gap-5 ml-6 min-w-0">
+          {PRIMARY_NAV.map((item) => (
+            <a key={item.href} href={normalizeAalServiceNavHref(item.href)} className={linkClass}>
+              {item.label}
+            </a>
+          ))}
           <a href="/about" className={linkClass}>About</a>
           <a href="/reservations" className="whitespace-nowrap bg-alp-gold hover:bg-alp-gold-light text-alp-navy px-4 py-2 rounded-full text-sm font-semibold">
             Book
@@ -170,30 +96,14 @@ export default function ALPNav() {
       </div>
       {mobileMenuOpen && (
         <div className="xl:hidden max-h-[calc(100dvh-72px-3.5rem)] overflow-y-auto overscroll-contain bg-alp-navy border-t border-white/10 px-6 py-4 pb-8 space-y-1 md:max-h-[calc(100dvh-72px)]">
-          <div>
-            <button type="button" onClick={() => setMobileServicesOpen(!mobileServicesOpen)} className="flex min-h-11 items-center justify-between w-full text-white/90 hover:text-alp-gold-light text-sm font-medium" aria-expanded={mobileServicesOpen}>
-              Services
-              <svg className={`w-3.5 h-3.5 transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-            </button>
-            {mobileServicesOpen && (
-              <div className="pl-4 space-y-1 border-l border-white/20 ml-2 mt-1">
-                {serviceNavItems.map((item) => (
-                  <a key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center text-white/75 hover:text-alp-gold-light text-sm">
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-          <a href="/fleet" onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center text-white/90 hover:text-alp-gold text-sm font-medium">
-            Fleet
-          </a>
-          <a href="/pricing" onClick={() => setMobileMenuOpen(false)} className="block text-white/90 hover:text-alp-gold text-sm font-medium py-3">
-            Pricing
-          </a>
+          {PRIMARY_NAV.map((item) => (
+            <a key={item.href} href={normalizeAalServiceNavHref(item.href)} onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center text-white/90 hover:text-alp-gold text-sm font-medium">
+              {item.label}
+            </a>
+          ))}
           <div>
             <button type="button" onClick={() => setMobileAreasOpen(!mobileAreasOpen)} className="flex min-h-11 items-center justify-between w-full text-white/90 hover:text-alp-gold-light text-sm font-medium" aria-expanded={mobileAreasOpen}>
-              Service Areas
+              All service areas
               <svg className={`w-3.5 h-3.5 transition-transform ${mobileAreasOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
             </button>
             {mobileAreasOpen && (
